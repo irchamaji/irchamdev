@@ -83,7 +83,7 @@ A language model alone isn't enough for this. In my tests on an M2 Mac, it summa
 - **Keyword flags with page numbers** for clauses that bind the signer: power of attorney, statements, penalties, compensation, amounts, stamp duty, and identity numbers. The flags carry the warnings; the model only writes the prose.
 - **Text only, never page images.** Given a rendered page, the model invented a different letter. Scanned pages are read with Vision OCR first, and only the text goes to the model.
 - **An aid, not an authority.** The summary is labelled as automatic and never blocks or fills in anything.
-- **On by default, opt-out.** The summary is enabled out of the box; Settings → Sign → Before Signing → Document Summary turns it off. It needs macOS 26 with Apple Intelligence on; on older Macs the keyword flags still work.
+- **Off by default.** The summary stays off until it is turned on in Settings. Once on, the summary needs macOS 26 with Apple Intelligence; on older Macs the keyword flags still work.
 
 ## Built Like a Mac App
 
@@ -97,7 +97,6 @@ A language model alone isn't enough for this. In my tests on an M2 Mac, it summa
 - **Automatic verification** of PDFs opened in Preview, Acrobat, and Quick Look.
 - **Floating summary** with verdict, integrity, timestamp, and LTV checks, plus signers.
 - **Full verification report** with signatures, seals, document timestamps, and certificate chains.
-- **Change detection** after signing, including incremental updates and object streams.
 - **Document Summary** before signing, written on-device by Apple Intelligence, with keyword flags for clauses that bind the signer.
 - **Offline verification** — no document content leaves the Mac.
 - **Menu bar status** with pause/resume and the last document checked.
