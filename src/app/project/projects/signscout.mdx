@@ -65,9 +65,18 @@ To make sure the verdicts are right, I ran the engine against a corpus of more t
 
 I'd like SignScout to sign documents too, but only through an official, authorized integration with BSrE. Until that exists, signing stays in the official apps, and SignScout handles the part that comes before it.
 
+The signing screens are designed, though. Here is the drop zone: drag a PDF to the corner of the screen and it is ready to sign. It is UI/UX only, without a backend function.
+
+<FeaturePreview
+  src="/images/projects/signscout/drop-to-sign.jpg"
+  alt="A PDF dragged from a Finder window toward SignScout's Drop to sign zone in the bottom-right corner of the screen"
+  label="UI/UX only, without backend function"
+  caption="Drop to sign: drag a PDF to the corner of the screen."
+/>
+
 ## Document Summary with Apple Intelligence
 
-Before I sign a document, SignScout shows a short **Document Summary** of what I'm about to sign: the type of document, who it's from and to, the subject, and a two-sentence summary in the document's own language. Apple's on-device model writes it through the Foundation Models framework, so the document never leaves the Mac, and the text types itself out as the model writes it. Indonesian isn't on the model's list of supported languages, yet with English instructions it writes good summaries of Indonesian letters.
+Before signing a document, SignScout shows a short **Document Summary** of what is about to be signed: the type of document, who it's from and to, the subject, and a two-sentence summary in the document's own language. Apple's on-device model writes it through the Foundation Models framework, so the document never leaves the Mac, and the text types itself out as the model writes it. Indonesian isn't on the model's list of supported languages, yet with English instructions it writes good summaries of Indonesian letters.
 
 A language model alone isn't enough for this. In my tests on an M2 Mac, it summarised a one-page letter correctly in about five seconds, but on a 12-page agreement it kept missing the clause that mattered most to the signer: a power of attorney. So the summary comes with checks that can't miss:
 
