@@ -1,0 +1,95 @@
+---
+title: "SignScout — Native macOS App for Indonesian E-Signatures"
+publishedAt: "2026-11-03"
+summary: "A personal macOS menu bar app that verifies the electronic signatures of every PDF I open — built in Swift for my own daily use, kept in a private repository."
+category: "macOS App"
+status: "Private tool"
+featured: true
+disclaimer: "Personal-use-only tool in a private repository with no public download, not affiliated with or endorsed by BSSN, BSrE, or any institution. All screenshots and previews use publicly published regulations (Peraturan BSSN No. 9/2024 and Peraturan Menkominfo No. 11/2022) in offline mode."
+stack:
+  - "Swift"
+  - "SwiftUI"
+  - "AppKit"
+  - "PDFKit"
+  - "CryptoKit"
+images:
+  - "/images/projects/signscout/cover.jpg"
+  - "/images/projects/signscout/floating-summary.jpg"
+team:
+  - name: "Ircham"
+    role: "macOS Developer"
+    avatar: "/images/avatar.jpg"
+---
+
+## Overview
+
+Part of my job is verifying documents, and that includes identifying the electronic signatures on them (*tanda tangan elektronik*, issued by BSrE): is this document really signed, by whom, and has it been changed since? I do this many times a day, and the tools kept getting in the way.
+
+- **The existing apps were slow.** Every check meant launching a separate desktop app, waiting for it to load, and loading the file into it — long waits for what should be a glance.
+- **Preview can't read signatures.** On a Mac, Preview is where I actually read documents. It is fast, and it has built-in OCR (Live Text) that lets me select and copy text from scanned documents. But unlike Adobe Acrobat, it has no signature reader: a signed PDF looks exactly like an unsigned one.
+- **So the work was split across apps.** Preview for reading and OCR, and another, slower app just to check signatures.
+
+**SignScout** brings it together. It is a native macOS menu bar app, written in Swift, that starts instantly and adds the missing piece to the apps I already use: every PDF I open in Preview — or Acrobat, PDF Expert, Skim, or Quick Look — gets its signatures checked automatically, while I keep Preview's speed and OCR. One workflow, every pain point removed, and verification that is far quicker than before.
+
+## Verification That Just Happens
+
+SignScout sits in the menu bar and watches for PDFs. When I open one in Preview, Adobe Acrobat, PDF Expert, or Skim — or even press Space on a file in Finder's Quick Look — a small floating summary appears in the corner of the screen:
+
+- the verdict (*Document valid*, *Document not valid*, *No electronic signature*, …),
+- three quick checks: **Integrity**, **Timestamp (TSA)**, and **Long-term validation (LTV)**,
+- and the signers, with their organization and signing time.
+
+It only reads the document I'm actually looking at — the front window, the selected tab — never anything in the background. Results are cached, so switching between tabs shows each summary instantly.
+
+Clicking the summary opens a full **Document Verification** report: every signature, electronic seal, and document timestamp, the certificate chain, the claimed signing time versus the trusted timestamp time, and a technical view for when I need the details. A **Copy Summary** button puts a plain-text version on the clipboard for reports and chats.
+
+## How the Verifier Works
+
+The verification engine is a self-contained Swift package with no UI, and it runs **entirely offline**. For each signature in a PDF it:
+
+1. **Checks the structure.** Locates the signature's byte range and makes sure it covers exactly what it should.
+2. **Verifies the cryptography.** Decodes the embedded CMS signature and verifies it against the signed bytes.
+3. **Verifies the timestamp.** Validates the embedded RFC 3161 timestamp token, which proves *when* the document was signed.
+4. **Evaluates the certificate chain** at the trusted timestamp time, against the Indonesian government root certificates as well as the macOS trust store.
+5. **Checks long-term validation data** embedded in the file.
+6. **Detects changes made after signing.** A signed PDF can legitimately receive more signatures, form fills, or comments afterwards; changing the page content is not allowed. SignScout walks every revision written after each signature and classifies it, so a quietly edited page is caught.
+
+That last part was the most interesting to build. PDFs are append-only by design: a later edit doesn't rewrite the file, it adds an *incremental update* on top. Telling "someone added another signature" apart from "someone changed a paragraph" means parsing those updates object by object — including compressed object streams — and comparing what they touch.
+
+To make sure the verdicts are right, I ran the engine against a corpus of more than 900 real signed PDFs and compared its results with reference validators.
+
+## Signing
+
+Yes, I have a signing feature, but I'd rather not talk about it here.
+
+## Built Like a Mac App
+
+- **Native everywhere.** AppKit for the menu bar and floating panels, SwiftUI for the windows, Liquid Glass on macOS 26 with fallbacks back to macOS 14.
+- **No third-party dependencies.** Only Apple frameworks (PDFKit, Security, CryptoKit) plus the OpenSSL that ships with macOS.
+- **Consistent branding.** Every color in the UI is derived from the app icon, while verdict colors stay semantic: green means valid, orange means warning, red means invalid — never brand blue.
+- **Testable without touching production.** Debug builds have an offline mode that never contacts any server. Every screenshot on this page was taken in that mode.
+
+## Key Features
+
+- **Automatic verification** of PDFs opened in Preview, Acrobat, PDF Expert, Skim, and Quick Look.
+- **Floating summary** with verdict, integrity, timestamp, and LTV checks, plus signers.
+- **Full verification report** with signatures, seals, document timestamps, and certificate chains.
+- **Change detection** after signing, including incremental updates and object streams.
+- **Offline verification** — no document content leaves the Mac.
+- **Menu bar status** with pause/resume and the last document checked.
+
+## Technologies Used
+
+- **Swift, SwiftUI & AppKit**: Native macOS app and menu bar integration.
+- **PDFKit**: Page rendering and previews.
+- **Security & CryptoKit**: Certificate trust evaluation and hashing.
+- **OpenSSL (system)**: CMS signature verification.
+- **AppleScript & Accessibility APIs**: Detecting the front document in PDF apps and Quick Look.
+
+## Outcome
+
+SignScout removed a daily chore. I no longer launch a slow app and wait just to *go and check* whether a document is signed — I open it in Preview, and the answer is already in the corner of the screen, with OCR still a click away for scanned pages. When something is off, such as an expired certificate without a timestamp or a page changed after signing, it tells me before I rely on the document.
+
+It also taught me how much is hidden inside a "simple" signed PDF: byte ranges, CMS structures, timestamp tokens, certificate chains, and incremental updates all have to line up before a document can honestly be called valid.
+
+Once more: SignScout is a private, personal-use tool. It is not distributed and is not affiliated with or endorsed by BSSN or BSrE.
