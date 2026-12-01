@@ -76,10 +76,9 @@ const home: Home = {
   },
   subline: (
     <>
-      Hi, I'm Ircham, a full stack web developer at my own working room, where I craft applications <br /> and automation tools that solve real-world problems.
-</>
+      Hi, I'm Ircham. I orchestrate AI agents to turn ideas into shipped products, <br /> from web and native apps to the automation behind them. <br /> I mean, who still writes code by hand these days?
+    </>
   ),
-  tagline: <>AI integration? Sure, I do that too. Who doesn't these days?</>,
   
 };
 
@@ -104,10 +103,12 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        Hey there! I'm Ircham, a full stack web developer based in Jakarta, 
-        and I thrive on solving complex problems with clean, efficient code. 
-        From building robust backends to crafting seamless frontends, 
-        I enjoy creating tech solutions that just work.
+        Hey, I'm Ircham, a software engineer based in Jakarta. These days I work
+        less like a solo coder and more like a conductor: I orchestrate AI agents
+        to design, build and test, and keep the parts that need judgment for
+        myself, like architecture, product calls and security. That's how one
+        person ships web apps, native Apple apps and automation tools end to end.
+        My day job includes security audits, so what I ship is built to hold up.
       </>
     ),
   },
