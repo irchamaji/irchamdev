@@ -16,6 +16,7 @@ export type PostMetadata = {
   summary: string;
   image?: string;
   images: string[];
+  imageAlts?: string[];
   tag?: string;
   category?: string;
   status?: string;
@@ -65,6 +66,7 @@ function readMDXFile(filePath: string) {
     summary: data.summary || "",
     image: data.image || "",
     images: data.images || [],
+    imageAlts: Array.isArray(data.imageAlts) ? data.imageAlts : [],
     tag: data.tag || "",
     category: data.category || "",
     status: data.status || "",

@@ -5,7 +5,7 @@ summary: "A personal macOS menu bar app that verifies the electronic signatures 
 category: "macOS App"
 status: "Private tool"
 featured: true
-disclaimer: "Personal-use-only tool in a private repository with no public download, not affiliated with or endorsed by BSSN, BSrE, or any institution. No server or endpoint was harmed or abused in building or testing it: verification runs entirely offline, and every screenshot and preview was taken in an offline mode that never contacts any server."
+disclaimer: "Personal-use-only tool in a private repository with no public download. Not affiliated with or endorsed by BSSN, BSrE, or any institution. Verification runs entirely offline, and every screenshot on this page was taken in an offline mode that never contacts any server."
 stack:
   - "Swift"
   - "SwiftUI"
@@ -16,6 +16,8 @@ stack:
 images:
   - "/images/projects/signscout/cover.jpg"
   - "/images/projects/signscout/floating-summary.jpg"
+imageAlts:
+  - "SignScout's Document Verification window showing a valid signed PDF with its signers, timestamp and integrity checks"
 team:
   - name: "Ircham"
     role: "macOS Developer"
@@ -61,7 +63,7 @@ To make sure the verdicts are right, I ran the engine against a corpus of more t
 
 ## Signing
 
-Yes, I have a signing feature, but I'd rather not talk about it here, except for the part that runs before it.
+I'd like SignScout to sign documents too, but only through an official, authorized integration with BSrE. Until that exists, signing stays in the official apps, and SignScout handles the part that comes before it.
 
 ## Document Summary with Apple Intelligence
 
@@ -106,4 +108,4 @@ SignScout removed a daily chore. I no longer launch a slow app and wait just to 
 
 It also taught me how much is hidden inside a "simple" signed PDF: byte ranges, CMS structures, timestamp tokens, certificate chains, and incremental updates all have to line up before a document can honestly be called valid.
 
-Once more: SignScout is a private, personal-use tool. It is not distributed and is not affiliated with or endorsed by BSSN or BSrE.
+SignScout remains a private, personal-use tool: it is not distributed, and it is not affiliated with or endorsed by BSSN or BSrE.

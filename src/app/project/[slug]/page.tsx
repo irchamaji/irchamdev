@@ -149,7 +149,7 @@ export default async function ProjectSlug({
             priority
             aspectRatio="16 / 9"
             radius="m"
-            alt={post.metadata.title}
+            alt={post.metadata.imageAlts?.[0] || post.metadata.title}
             src={post.metadata.images[0]}
           />
         ) : (
@@ -158,7 +158,8 @@ export default async function ProjectSlug({
             sizes="(max-width: 960px) 100vw, 960px"
             items={post.metadata.images.map((image, idx) => ({
               slide: image,
-              alt: `${post.metadata.title} screenshot ${idx + 1}`,
+              alt:
+                post.metadata.imageAlts?.[idx] || `${post.metadata.title} screenshot ${idx + 1}`,
             }))}
           />
         ))}
