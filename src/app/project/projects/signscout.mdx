@@ -5,7 +5,7 @@ summary: "A personal macOS menu bar app that verifies the electronic signatures 
 category: "macOS App"
 status: "Private tool"
 featured: true
-disclaimer: "Personal-use-only tool in a private repository with no public download, not affiliated with or endorsed by BSSN, BSrE, or any institution. All screenshots and previews use publicly published regulations (Peraturan BSSN No. 9/2024 and Peraturan Menkominfo No. 11/2022) in offline mode."
+disclaimer: "Personal-use-only tool in a private repository with no public download, not affiliated with or endorsed by BSSN, BSrE, or any institution. No server or endpoint was harmed or abused in building or testing it: verification runs entirely offline, and every screenshot and preview was taken in an offline mode that never contacts any server."
 stack:
   - "Swift"
   - "SwiftUI"
@@ -25,7 +25,7 @@ team:
 
 Part of my job is verifying documents, and that includes identifying the electronic signatures on them (*tanda tangan elektronik*, issued by BSrE): is this document really signed, by whom, and has it been changed since? I do this many times a day, and the tools kept getting in the way.
 
-- **The existing apps were slow.** Every check meant launching a separate desktop app, waiting for it to load, and loading the file into it — long waits for what should be a glance.
+- **The existing workflow was slow.** Maturity assessments in my work involve verifying many supporting documents, and with the existing apps every check meant launching a separate desktop app, waiting for it to load, and loading the file into it — long waits for what should be a glance.
 - **Preview can't read signatures.** On a Mac, Preview is where I actually read documents. It is fast, and it has built-in OCR (Live Text) that lets me select and copy text from scanned documents. But unlike Adobe Acrobat, it has no signature reader: a signed PDF looks exactly like an unsigned one.
 - **So the work was split across apps.** Preview for reading and OCR, and another, slower app just to check signatures.
 
