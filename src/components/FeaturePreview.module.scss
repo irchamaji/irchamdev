@@ -1,0 +1,40 @@
+.frame {
+  margin: var(--static-space-16) 0 var(--static-space-24);
+  border-radius: var(--radius-l);
+  border: 1px solid var(--neutral-alpha-medium);
+  background: var(--surface-background);
+  overflow: hidden;
+}
+
+.mediaWrap {
+  position: relative;
+  width: 100%;
+  background: var(--neutral-background-weak);
+  line-height: 0;
+}
+
+.media {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 540px;
+  object-fit: contain;
+}
+
+.controlBtn {
+  position: absolute;
+  right: var(--static-space-12);
+  bottom: var(--static-space-12);
+  z-index: 2;
+  backdrop-filter: blur(8px);
+}
+
+.captionBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--static-space-12);
+  padding: var(--static-space-12) var(--static-space-16);
+  border-top: 1px solid var(--neutral-alpha-weak);
+  flex-wrap: wrap;
+}

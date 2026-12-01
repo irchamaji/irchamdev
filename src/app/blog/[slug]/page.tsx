@@ -48,7 +48,8 @@ export async function generateMetadata({
     title: post.metadata.title,
     description: post.metadata.summary,
     baseURL: baseURL,
-    image: post.metadata.image || `/api/og/generate?title=${post.metadata.title}`,
+    image:
+      post.metadata.image || `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`,
     path: `${blog.path}/${post.slug}`,
   });
 }
@@ -59,11 +60,14 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
     ? routeParams.slug.join("/")
     : routeParams.slug || "";
 
-  let post = getPosts(["src", "app", "blog", "posts"]).find((post) => post.slug === slugPath);
+  const allPosts = getPosts(["src", "app", "blog", "posts"]);
+  const post = allPosts.find((p) => p.slug === slugPath);
 
   if (!post) {
     notFound();
   }
+
+  const hasOtherPosts = allPosts.some((p) => p.slug !== post.slug);
 
   const avatars =
     post.metadata.team?.map((person) => ({
@@ -97,9 +101,16 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
             <SmartLink href="/blog">
               <Text variant="label-strong-m">Blog</Text>
             </SmartLink>
-            <Text variant="body-default-xs" onBackground="neutral-weak" marginBottom="12">
-              {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
-            </Text>
+            <Row gap="8" vertical="center" marginBottom="12">
+              <Text variant="body-default-xs" onBackground="neutral-weak">
+                {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
+              </Text>
+              {post.readingTime && (
+                <Text variant="body-default-xs" onBackground="neutral-weak">
+                  · {post.readingTime}
+                </Text>
+              )}
+            </Row>
             <Heading variant="display-strong-m">{post.metadata.title}</Heading>
             {post.metadata.subtitle && (
               <Text 
@@ -142,13 +153,15 @@ export default async function Blog({ params }: { params: Promise<{ slug: string 
             url={`${baseURL}${blog.path}/${post.slug}`} 
           />
 
-          <Column fillWidth gap="40" horizontal="center" marginTop="40">
-            <Line maxWidth="40" />
-            <Heading as="h2" id="recent-posts" variant="heading-strong-xl" marginBottom="24">
-              Recent posts
-            </Heading>
-            <Posts exclude={[post.slug]} range={[1, 2]} columns="2" thumbnail direction="column" />
-          </Column>
+          {hasOtherPosts && (
+            <Column fillWidth gap="40" horizontal="center" marginTop="40">
+              <Line maxWidth="40" />
+              <Heading as="h2" id="recent-posts" variant="heading-strong-xl" marginBottom="24">
+                Recent posts
+              </Heading>
+              <Posts exclude={[post.slug]} range={[1, 2]} columns="2" thumbnail direction="column" />
+            </Column>
+          )}
           <ScrollToHash />
         </Column>
       </Row>

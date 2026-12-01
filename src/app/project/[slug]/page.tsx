@@ -8,6 +8,8 @@ import {
   Flex,
   Heading,
   Media,
+  Row,
+  Tag,
   Text,
   SmartLink,
   Line,
@@ -15,6 +17,7 @@ import {
 import { baseURL, about, person, project } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
 import { ScrollToHash, CustomMDX } from "@/components";
+import { DisclaimerBanner } from "@/components/DisclaimerBanner";
 import { Metadata } from "next";
 import { Projects } from "@/components/project/Projects";
 
@@ -36,7 +39,7 @@ export async function generateMetadata({
     : routeParams.slug || "";
 
   const posts = getPosts(["src", "app", "project", "projects"]);
-  let post = posts.find((post) => post.slug === slugPath);
+  const post = posts.find((p) => p.slug === slugPath);
 
   if (!post) return {};
 
@@ -44,7 +47,10 @@ export async function generateMetadata({
     title: post.metadata.title,
     description: post.metadata.summary,
     baseURL: baseURL,
-    image: post.metadata.image || `/api/og/generate?title=${post.metadata.title}`,
+    image:
+      post.metadata.image ||
+      post.metadata.images[0] ||
+      `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`,
     path: `${project.path}/${post.slug}`,
   });
 }
@@ -59,11 +65,14 @@ export default async function ProjectSlug({
     ? routeParams.slug.join("/")
     : routeParams.slug || "";
 
-  let post = getPosts(["src", "app", "project", "projects"]).find((post) => post.slug === slugPath);
+  const allProjects = getPosts(["src", "app", "project", "projects"]);
+  const post = allProjects.find((p) => p.slug === slugPath);
 
   if (!post) {
     notFound();
   }
+
+  const hasRelated = allProjects.some((p) => p.slug !== post.slug);
 
   return (
     <Column as="section" maxWidth="m" horizontal="center" gap="l">
@@ -76,7 +85,9 @@ export default async function ProjectSlug({
         datePublished={post.metadata.publishedAt}
         dateModified={post.metadata.publishedAt}
         image={
-          post.metadata.image || `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`
+          post.metadata.image ||
+          post.metadata.images[0] ||
+          `/api/og/generate?title=${encodeURIComponent(post.metadata.title)}`
         }
         author={{
           name: person.name,
@@ -84,49 +95,107 @@ export default async function ProjectSlug({
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Column maxWidth="s" gap="8" horizontal="center" align="center">
-        <Heading variant="display-strong-m">{post.metadata.title}</Heading>
-        <Text variant="body-default-xs" onBackground="neutral-weak">
-          {post.metadata.publishedAt && formatDate(post.metadata.publishedAt)}
-        </Text>
+      <Column maxWidth="s" gap="12" horizontal="center" align="center">
+        <SmartLink href={project.path}>
+          <Text variant="label-strong-s" onBackground="neutral-weak">
+            ← Back to projects
+          </Text>
+        </SmartLink>
+        <Heading variant="display-strong-m" wrap="balance">
+          {post.metadata.title}
+        </Heading>
+        <Row gap="12" wrap horizontal="center" vertical="center">
+          {post.metadata.category && (
+            <Tag size="s" variant="neutral">
+              {post.metadata.category}
+            </Tag>
+          )}
+          {post.metadata.status && (
+            <Tag size="s" variant="brand">
+              {post.metadata.status}
+            </Tag>
+          )}
+          {post.metadata.publishedAt && (
+            <Text variant="body-default-xs" onBackground="neutral-weak">
+              {formatDate(post.metadata.publishedAt)}
+            </Text>
+          )}
+          {post.readingTime && (
+            <Text variant="body-default-xs" onBackground="neutral-weak">
+              · {post.readingTime}
+            </Text>
+          )}
+        </Row>
+        {post.metadata.stack && post.metadata.stack.length > 0 && (
+          <Row gap="8" wrap horizontal="center" paddingTop="4">
+            {post.metadata.stack.map((tech) => (
+              <Tag key={tech} size="s" variant="neutral">
+                {tech}
+              </Tag>
+            ))}
+          </Row>
+        )}
       </Column>
 
-      {post.metadata.images.length > 0 && (
-        post.metadata.images.length === 1 ? (
-          <Media priority aspectRatio="16 / 9" radius="m" alt="image" src={post.metadata.images[0]} />
+      {post.metadata.disclaimer && (
+        <Column fillWidth maxWidth="s">
+          <DisclaimerBanner title="Note">{post.metadata.disclaimer}</DisclaimerBanner>
+        </Column>
+      )}
+
+      {post.metadata.images.length > 0 &&
+        (post.metadata.images.length === 1 ? (
+          <Media
+            priority
+            aspectRatio="16 / 9"
+            radius="m"
+            alt={post.metadata.title}
+            src={post.metadata.images[0]}
+          />
         ) : (
           <Carousel
             aspectRatio="16 / 9"
             sizes="(max-width: 960px) 100vw, 960px"
-            items={post.metadata.images.map((image) => ({
+            items={post.metadata.images.map((image, idx) => ({
               slide: image,
-              alt: post.metadata.title,
+              alt: `${post.metadata.title} screenshot ${idx + 1}`,
             }))}
           />
-        )
+        ))}
+
+      {(post.metadata.link || post.metadata.repo) && (
+        <Row gap="24" wrap horizontal="center" paddingY="8">
+          {post.metadata.link && (
+            <SmartLink href={post.metadata.link} suffixIcon="arrowUpRight">
+              <Flex gap="8" vertical="center">
+                <Text variant="label-strong-m">Visit project</Text>
+                <Text variant="body-default-xs" onBackground="neutral-weak">
+                  {post.metadata.link.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                </Text>
+              </Flex>
+            </SmartLink>
+          )}
+          {post.metadata.repo && (
+            <SmartLink href={post.metadata.repo} prefixIcon="github" suffixIcon="arrowUpRight">
+              <Text variant="label-strong-m">Source code</Text>
+            </SmartLink>
+          )}
+        </Row>
       )}
-      {post.metadata.link && (
-        <Flex horizontal="center" paddingY="8">
-          <SmartLink href={post.metadata.link} suffixIcon="arrowUpRight">
-            <Flex gap="8" vertical="center">
-              <Text variant="label-strong-m">Visit the project</Text>
-              <Text variant="body-default-xs" onBackground="neutral-weak">
-                {post.metadata.link.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-              </Text>
-            </Flex>
-          </SmartLink>
-        </Flex>
-      )}
+
       <Column style={{ margin: "auto" }} as="article" maxWidth="xs">
         <CustomMDX source={post.content} />
       </Column>
-      <Column fillWidth gap="40" horizontal="center" marginTop="40">
-        <Line maxWidth="40" />
-        <Heading as="h2" variant="heading-strong-xl" marginBottom="24">
-          Related projects
-        </Heading>
-        <Projects exclude={[post.slug]} range={[2]} />
-      </Column>
+
+      {hasRelated && (
+        <Column fillWidth gap="32" horizontal="center" marginTop="40">
+          <Line maxWidth="40" />
+          <Heading as="h2" variant="heading-strong-xl">
+            Related projects
+          </Heading>
+          <Projects exclude={[post.slug]} range={[1, 2]} paddingX="0" />
+        </Column>
+      )}
       <ScrollToHash />
     </Column>
   );

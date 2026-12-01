@@ -187,17 +187,16 @@ const mailchimp: MailchimpConfig = {
 // default schema data
 const schema: SchemaConfig = {
   logo: "",
-  type: "Organization",
-  name: "Ircham Dev",
+  type: "Person",
+  name: "Ircham Aji",
   description: home.description,
   email: "contact@ircham.dev",
 };
 
 // social links
 const sameAs: SameAsConfig = {
+  github: "https://github.com/irchamaji",
   threads: "https://www.threads.com/@ircham_aji",
-  // linkedin: "https://www.linkedin.com/in/irchamaji/",
-  discord: "https://discord.com/",
 };
 
 // social sharing configuration for blog posts
