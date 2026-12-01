@@ -29,7 +29,7 @@ export default function ProjectPage() {
       <Text align="center" onBackground="neutral-weak" variant="body-default-m" marginBottom="l">
         {project.description}
       </Text>
-      <Projects />
+      <Projects showFilter />
     </Column>
   );
 }

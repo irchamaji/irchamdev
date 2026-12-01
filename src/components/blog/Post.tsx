@@ -1,6 +1,6 @@
 "use client";
 
-import { Card, Column, Media, Row, Avatar, Text } from "@once-ui-system/core";
+import { Card, Column, Media, Row, Avatar, Tag, Text } from "@once-ui-system/core";
 import { formatDate } from "@/utils/formatDate";
 import { person } from "@/resources";
 
@@ -18,8 +18,8 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
       href={`/blog/${post.slug}`}
       transition="micro-medium"
       direction={direction}
-      border="transparent"
-      background="transparent"
+      border="neutral-alpha-weak"
+      background="surface"
       padding="4"
       radius="l-4"
       gap={direction === "column" ? undefined : "24"}
@@ -38,23 +38,44 @@ export default function Post({ post, thumbnail, direction }: PostProps) {
         />
       )}
       <Row fillWidth>
-        <Column maxWidth={28} paddingY="24" paddingX="l" gap="20" vertical="center">
-          <Row gap="24" vertical="center">
-            <Row vertical="center" gap="16">
+        <Column fillWidth paddingY="24" paddingX="l" gap="16" vertical="center">
+          <Row gap="16" vertical="center" wrap>
+            <Row vertical="center" gap="12">
               <Avatar src={person.avatar} size="s" />
               <Text variant="label-default-s">{person.name}</Text>
             </Row>
             <Text variant="body-default-xs" onBackground="neutral-weak">
               {formatDate(post.metadata.publishedAt, false)}
             </Text>
+            {post.readingTime && (
+              <Text variant="body-default-xs" onBackground="neutral-weak">
+                · {post.readingTime}
+              </Text>
+            )}
           </Row>
           <Text variant="heading-strong-l" wrap="balance">
             {post.metadata.title}
           </Text>
-          {post.metadata.tag && (
-            <Text variant="label-strong-s" onBackground="neutral-weak">
-              {post.metadata.tag}
+          {post.metadata.summary && (
+            <Text
+              variant="body-default-s"
+              onBackground="neutral-weak"
+              style={{
+                display: "-webkit-box",
+                WebkitLineClamp: 3,
+                WebkitBoxOrient: "vertical",
+                overflow: "hidden",
+              }}
+            >
+              {post.metadata.summary}
             </Text>
+          )}
+          {post.metadata.tag && (
+            <Row paddingTop="4">
+              <Tag size="s" variant="neutral">
+                {post.metadata.tag}
+              </Tag>
+            </Row>
           )}
         </Column>
       </Row>

@@ -6,10 +6,10 @@ type Team = {
   name: string;
   role: string;
   avatar: string;
-  linkedIn: string;
+  linkedIn?: string;
 };
 
-type Metadata = {
+export type PostMetadata = {
   title: string;
   subtitle?: string;
   publishedAt: string;
@@ -17,11 +17,30 @@ type Metadata = {
   image?: string;
   images: string[];
   tag?: string;
+  category?: string;
+  status?: string;
+  stack?: string[];
+  featured?: boolean;
+  disclaimer?: string;
   team: Team[];
   link?: string;
+  repo?: string;
 };
 
 import { notFound } from "next/navigation";
+
+/**
+ * Estimates reading time in minutes from raw MDX content (200 words/min).
+ */
+export function getReadingTime(content: string): string {
+  const plainText = content
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/[#*_`>\-\[\]()]/g, " ");
+  const wordCount = plainText.trim().split(/\s+/).filter(Boolean).length;
+  const minutes = Math.max(1, Math.ceil(wordCount / 200));
+  return `${minutes} min read`;
+}
 
 function getMDXFiles(dir: string) {
   if (!fs.existsSync(dir)) {
@@ -39,16 +58,22 @@ function readMDXFile(filePath: string) {
   const rawContent = fs.readFileSync(filePath, "utf-8");
   const { data, content } = matter(rawContent);
 
-  const metadata: Metadata = {
+  const metadata: PostMetadata = {
     title: data.title || "",
     subtitle: data.subtitle || "",
     publishedAt: data.publishedAt,
     summary: data.summary || "",
     image: data.image || "",
     images: data.images || [],
-    tag: data.tag || [],
+    tag: data.tag || "",
+    category: data.category || "",
+    status: data.status || "",
+    stack: Array.isArray(data.stack) ? data.stack : [],
+    featured: Boolean(data.featured),
+    disclaimer: data.disclaimer || "",
     team: data.team || [],
     link: data.link || "",
+    repo: data.repo || "",
   };
 
   return { metadata, content };
@@ -64,6 +89,7 @@ function getMDXData(dir: string) {
       metadata,
       slug,
       content,
+      readingTime: getReadingTime(content),
     };
   });
 }

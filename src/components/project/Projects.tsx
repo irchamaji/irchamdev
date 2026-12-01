@@ -1,71 +1,66 @@
 import { getPosts } from "@/utils/utils";
-import { Column, Grid, Heading } from "@once-ui-system/core";
-import { ProjectCard } from "@/components";
+import { Column } from "@once-ui-system/core";
+import { ProjectsGrid, ProjectItem } from "./ProjectsGrid";
 
 interface ProjectsProps {
   range?: [number, number?];
   exclude?: string[];
+  featuredOnly?: boolean;
+  showFilter?: boolean;
+  paddingX?: "0" | "l";
 }
 
-export function Projects({ range, exclude }: ProjectsProps) {
+export function Projects({
+  range,
+  exclude,
+  featuredOnly = false,
+  showFilter = false,
+  paddingX = "l",
+}: ProjectsProps) {
   let allProjects = getPosts(["src", "app", "project", "projects"]);
 
-  // Exclude by slug (exact match)
   if (exclude && exclude.length > 0) {
     allProjects = allProjects.filter((post) => !exclude.includes(post.slug));
   }
 
+  if (featuredOnly) {
+    const featured = allProjects.filter((post) => post.metadata.featured);
+    if (featured.length > 0) {
+      allProjects = featured;
+    }
+  }
+
   const sortedProjects = allProjects.sort((a, b) => {
-    return new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
+    const dateDiff =
+      new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime();
+    if (dateDiff !== 0) return dateDiff;
+    return Number(Boolean(b.metadata.featured)) - Number(Boolean(a.metadata.featured));
   });
 
   const displayedProjects = range
     ? sortedProjects.slice(range[0] - 1, range[1] ?? sortedProjects.length)
     : sortedProjects;
 
-  const projectsByYear = displayedProjects.reduce((acc, project) => {
-    const year = new Date(project.metadata.publishedAt).getFullYear();
-    if (!acc[year]) {
-      acc[year] = [];
-    }
-    acc[year].push(project);
-    return acc;
-  }, {} as Record<number, typeof displayedProjects>);
+  const items: ProjectItem[] = displayedProjects.map((post) => ({
+    slug: post.slug,
+    title: post.metadata.title,
+    summary: post.metadata.summary,
+    content: post.content,
+    images: post.metadata.images,
+    link: post.metadata.link,
+    repo: post.metadata.repo,
+    category: post.metadata.category,
+    status: post.metadata.status,
+    stack: post.metadata.stack,
+  }));
 
-  const years = Object.keys(projectsByYear)
-    .map(Number)
-    .sort((a, b) => b - a);
+  if (items.length === 0) {
+    return null;
+  }
 
   return (
-    <Column fillWidth gap="48" marginBottom="40" paddingX="l">
-      {years.map((year) => (
-        <Column fillWidth gap="l" key={year}>
-          <Heading as="h2" variant="heading-strong-xl" onBackground="neutral-strong">
-            {year}
-          </Heading>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
-              gap: "24px",
-              width: "100%",
-            }}
-          >
-            {projectsByYear[year].map((post, index) => (
-              <ProjectCard
-                priority={index < 2}
-                key={post.slug}
-                href={`/project/${post.slug}`}
-                images={post.metadata.images}
-                title={post.metadata.title}
-                description={post.metadata.summary}
-                content={post.content}
-                link={post.metadata.link || ""}
-              />
-            ))}
-          </div>
-        </Column>
-      ))}
+    <Column fillWidth marginBottom="40" paddingX={paddingX === "0" ? undefined : paddingX}>
+      <ProjectsGrid projects={items} showFilter={showFilter} />
     </Column>
   );
 }

@@ -14,6 +14,8 @@ import {
   HiOutlineRocketLaunch,
   HiPause,
   HiPlay,
+  HiRss,
+  HiOutlineExclamationTriangle,
 } from "react-icons/hi2";
 
 import {
@@ -43,6 +45,9 @@ export const iconLibrary: Record<string, IconType> = {
   grid: PiGridFourDuotone,
   book: PiBookBookmarkDuotone,
   openLink: HiOutlineLink,
+  link: HiOutlineLink,
+  rss: HiRss,
+  warning: HiOutlineExclamationTriangle,
   calendar: HiCalendarDays,
   home: PiHouseDuotone,
   gallery: PiImageDuotone,

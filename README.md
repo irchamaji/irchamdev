@@ -8,12 +8,12 @@ Ircham is a full stack web developer who thrives on solving complex problems wit
 
 - **Role:** Software Engineer
 - **Location:** Jakarta, Indonesia
-- **Focus:** Backend Development (Django, Next.js, PostgreSQL), Frontend Development (React, Tailwind CSS), and Infrastructure/DevOps (Docker, Supabase).
+- **Focus:** Product Engineering (Next.js, React, Swift, Django, PostgreSQL), AI & Agentic Systems, Self-hosting & Infra (Docker, Tailscale, Cloudflare), and Security by Design.
 - **Contact:** contact@ircham.dev
 
 ## 🚀 Tech Stack
 
-- **Framework:** [Next.js 15+](https://nextjs.org) (App Router)
+- **Framework:** [Next.js 16](https://nextjs.org) (App Router)
 - **Language:** [TypeScript](https://www.typescriptlang.org/)
 - **UI System:** [Once UI](https://once-ui.com) (Customized)
 - **Styling:** SCSS Modules + CSS Variables (Design Tokens)
@@ -28,16 +28,17 @@ The project follows a modular structure designed for ease of content updates and
 ```text
 ├── src/
 │   ├── app/                # Next.js App Router (Routes & API)
+│   │   ├── about/          # About, experience, studies & skills
 │   │   ├── blog/           # Blog section (MDX-based)
-│   │   ├── work/           # Projects section (MDX-based)
-│   │   ├── gallery/        # Photo gallery
+│   │   ├── project/        # Projects section (MDX-based)
+│   │   ├── gallery/        # Photo gallery (optional)
 │   │   └── api/            # Backend functions (RSS, OG, Auth)
 │   ├── components/         # Reusable UI components
 │   ├── resources/          # CORE CONFIGURATION (Content & Styles)
 │   │   ├── content.tsx     # Site content, bio, social links, experience
 │   │   └── once-ui.config.ts # Theme, fonts, and feature flags
 │   ├── types/              # TypeScript definitions
-│   └── utils/              # Helper functions
+│   └── utils/              # Helper functions (MDX loader, reading time)
 ├── public/                 # Static assets (images, icons)
 └── .env                    # Environment variables (Auth, API keys)
 ```
@@ -45,8 +46,8 @@ The project follows a modular structure designed for ease of content updates and
 ## 🛠️ Getting Started
 
 ### Prerequisites
-- Node.js 18.17+
-- Bun (optional, but used in the project)
+- [Bun](https://bun.sh/) (package manager)
+- Node.js 20+ (Next.js runtime)
 
 ### Installation
 1. Clone the repository:
@@ -55,24 +56,23 @@ The project follows a modular structure designed for ease of content updates and
    ```
 2. Install dependencies:
    ```bash
-   npm install
+   bun install
    ```
 3. Run the development server:
    ```bash
-   npm run dev
+   bun run dev
    ```
 
 ## 📝 Content Management
 
-Most of the website's content is managed without touching the core UI components. The primary objective is to maintain a professional identity seamlessly.
+Most of the website's content is managed without touching the core UI components.
 
 ### 1. Global Information (`src/resources/content.tsx`)
-This is the single source of truth for:
-- **Person:** Name, role, avatar, location.
-- **Work Experience:** Achievements, timelines, and responsibilities.
-- **Studies:** Educational background.
-- **Technical Skills:** Grouped skills (Frontend, Backend, DevOps) with icons.
-- **Social Links:** Links to GitHub, LinkedIn, Instagram, Threads, etc.
+Single source of truth for:
+- **Person:** Name, role, avatar, location (`location` IANA timezone + `locationLabel` display text), languages.
+- **Work Experience & Studies:** Professional bio and background.
+- **Technical Skills:** Grouped capabilities with icons.
+- **Social Links:** GitHub, Email, etc.
 
 ### 2. Design & Features (`src/resources/once-ui.config.ts`)
 Modify this file to:
@@ -83,21 +83,21 @@ Modify this file to:
 
 ### 3. Adding Blog Posts & Projects
 - **Blog:** Add `.mdx` files to `src/app/blog/posts/`.
-- **Work:** Add `.mdx` files to `src/app/work/projects/`.
+- **Projects:** Add `.mdx` files to `src/app/project/projects/`. Optional frontmatter fields: `category`, `status`, `stack`, `featured`, `link`, `repo`.
 - **Archive:** Older or drafted content can be found in `src/app/archive/`.
 
 ## ⚙️ Core Scripts
 
-- `npm run dev`: Start development server.
-- `npm run build`: Build for production.
-- `npm run lint`: Run ESLint.
-- `npm run biome-write`: Auto-format code using Biome.
+- `bun run dev`: Start development server.
+- `bun run build`: Build for production.
+- `bun run lint`: Run ESLint.
+- `bun run biome-write`: Auto-format code using Biome.
 
 ## 🔒 Security & Optimization
 
-- **Password Protection:** Routes can be protected by setting flags in `once-ui.config.ts` and configuring the `PASSWORD` environment variable.
-- **SEO:** Automatic Open Graph (OG) image generation is handled via `src/app/api/og/`.
-- **Performance:** Leveraging Next.js Server Components and optimized font loading via `next/font`.
+- **Password Protection:** Routes can be protected by setting flags in `once-ui.config.ts` and configuring `PAGE_ACCESS_PASSWORD`.
+- **SEO & Feeds:** Automatic Open Graph (OG) image generation via `src/app/api/og/generate/` and XML-escaped RSS feed at `/api/rss`.
+- **Performance:** Next.js Server Components and optimized font loading via `next/font`.
 
 ## 📄 License
 
