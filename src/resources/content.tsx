@@ -9,6 +9,7 @@ const person: Person = {
   avatar: "/images/avatar.jpg",
   email: "contact@ircham.dev",
   location: "Asia/Jakarta", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
+  locationLabel: "Jakarta, Indonesia",
   languages: ["English", "Bahasa", "Ngoko and Kromo Javanese"], // optional: Leave the array empty if you don't want to display languages
 };
 
@@ -56,7 +57,7 @@ const social: Social = [
 
 const home: Home = {
   path: "/",
-  image: "/images/avatar.jpg",
+  image: `/api/og/generate?title=${encodeURIComponent(person.name)}`,
   label: "Home",
   title: `${person.name}`,
   description: `Personal website showcasing my work as a ${person.role}`,
@@ -72,14 +73,13 @@ const home: Home = {
         </Text>
       </Row>
     ),
-    href: "/work/rinjani",
+    href: "/project/rinjani",
   },
   subline: (
     <>
-      Hi, I'm Ircham, a full stack web developer at my own working room, where I craft applications <br /> and automation tools that solve real-world problems.
-</>
+      Hi, I'm Ircham. I orchestrate AI agents to turn ideas into shipped products, <br /> from web and native apps to the automation behind them. <br /> I mean, who still writes code by hand these days?
+    </>
   ),
-  tagline: <>AI integration? Sure, I do that too. Who doesn't these days?</>,
   
 };
 
@@ -87,7 +87,7 @@ const about: About = {
   path: "/about",
   label: "About",
   title: `About – ${person.name}`,
-  description: `Meet ${person.name}, ${person.role} from ${person.location}`,
+  description: `Meet ${person.name}, ${person.role} from ${person.locationLabel || person.location}`,
   tableOfContent: {
     display: false,
     subItems: false,
@@ -104,10 +104,12 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        Hey there! I'm Ircham, a full stack web developer based in Jakarta, 
-        and I thrive on solving complex problems with clean, efficient code. 
-        From building robust backends to crafting seamless frontends, 
-        I enjoy creating tech solutions that just work.
+        Hey, I'm Ircham, a software engineer based in Jakarta. These days I work
+        less like a solo coder and more like a conductor: I orchestrate AI agents
+        to design, build and test, and keep the parts that need judgment for
+        myself, like architecture, product calls and security. That's how one
+        person ships web apps, native Apple apps and automation tools end to end.
+        My day job includes security audits, so what I ship is built to hold up.
       </>
     ),
   },
@@ -116,40 +118,35 @@ const about: About = {
     title: "Work Experience",
     experiences: [
       {
-        company: "Same Cool Organization",
+        company: "Public Sector Cybersecurity",
         timeframe: "2022 - Present",
-        role: "Different role but still IT Guy",
+        role: "Software Engineer & Security Assessor",
         achievements: [
-            <>
-              Basically the same thing as before but with more responsibility and better code quality.
-            </>,
-            <>
-              I also did other things.
-            </>,
+          <>
+            Conduct web application security audits and cybersecurity maturity verifications across public-sector systems, translating technical findings into actionable remediation.
+          </>,
+          <>
+            Architect and ship internal engineering tools — from local-first collaborative web apps to native macOS utilities and automation pipelines — that eliminate repetitive manual verification work.
+          </>,
+          <>
+            Design hands-on security audit training environments, including realistic vulnerable-by-design applications mapped directly to national audit controls.
+          </>,
         ],
         images: [],
       },
       {
-        company: "Some Cool Organization",
+        company: "Public Sector IT & Security",
         timeframe: "2020 - 2022",
-        role: "Some IT Guy",
+        role: "Full-Stack Software Engineer",
         achievements: [
           <>
-            I worked as IT Guy. From a simple automation script to a complex information system. Frontend, backend, security, I built it all.
+            Built end-to-end internal information systems and automation tooling across backend APIs, frontend interfaces, and containerized infrastructure.
           </>,
           <>
-            I did some other stuff too.
+            Applied security-by-design defaults across authentication, access control, and self-hosted deployments from day one.
           </>,
         ],
-        images: [
-          // optional: leave the array empty if you don't want to display images
-          // {
-          //   src: "/images/projects/project-01/cover-01.jpg",
-          //   alt: "IT Guy Project",
-          //   width: 16,
-          //   height: 9,
-          // },
-        ],
+        images: [],
       },
     ],
   },
@@ -158,11 +155,15 @@ const about: About = {
     title: "Studies",
     institutions: [
       {
-      name: "Some Cool Campuss",
-      description: <>Applied Bachelor's Degree in (secure) software engineering.</>,
+        name: "Applied Bachelor's Degree (S.Tr.)",
+        description: (
+          <>
+            Secure Software Engineering — focused on application security, cryptography, and resilient web systems.
+          </>
+        ),
       },
     ],
-    },
+  },
     technical: {
     display: true, // set to false to hide this section
     title: "Technical skills",

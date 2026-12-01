@@ -139,12 +139,11 @@ export type SchemaConfig = {
 };
 
 /**
- * Social links for organization.
+ * Social links for schema.org sameAs metadata.
  */
 export type SameAsConfig = {
-  threads: string;
-  // linkedin: string;
-  discord: string;
+  github?: string;
+  threads?: string;
 };
 
 /**

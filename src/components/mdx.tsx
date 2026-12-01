@@ -27,6 +27,8 @@ import {
   Line,
   Tag,
 } from "@once-ui-system/core";
+import { DisclaimerBanner } from "@/components/DisclaimerBanner";
+import { FeaturePreview } from "@/components/FeaturePreview";
 
 type CustomLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string;
@@ -240,6 +242,8 @@ const components = {
   SmartLink,
   EvaluasiCard,
   EvaluasiAllCard,
+  Disclaimer: DisclaimerBanner,
+  FeaturePreview,
 };
 
 type CustomMDXProps = MDXRemoteProps & {
