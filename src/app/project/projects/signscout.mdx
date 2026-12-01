@@ -29,11 +29,11 @@ Part of my job is verifying documents, and that includes identifying the electro
 - **Preview can't read signatures.** On a Mac, Preview is where I actually read documents. It is fast, and it has built-in OCR (Live Text) that lets me select and copy text from scanned documents. But unlike Adobe Acrobat, it has no signature reader: a signed PDF looks exactly like an unsigned one.
 - **So the work was split across apps.** Preview for reading and OCR, and another, slower app just to check signatures.
 
-**SignScout** brings it together. It is a native macOS menu bar app, written in Swift, that starts instantly and adds the missing piece to the apps I already use: every PDF I open in Preview — or Acrobat, PDF Expert, Skim, or Quick Look — gets its signatures checked automatically, while I keep Preview's speed and OCR. One workflow, every pain point removed, and verification that is far quicker than before.
+**SignScout** brings it together. It is a native macOS menu bar app, written in Swift, that starts instantly and adds the missing piece to the apps I already use: every PDF I open in Preview — or Acrobat, or Quick Look — gets its signatures checked automatically, while I keep Preview's speed and OCR. One workflow, every pain point removed, and verification that is far quicker than before.
 
 ## Verification That Just Happens
 
-SignScout sits in the menu bar and watches for PDFs. When I open one in Preview, Adobe Acrobat, PDF Expert, or Skim — or even press Space on a file in Finder's Quick Look — a small floating summary appears in the corner of the screen:
+SignScout sits in the menu bar and watches for PDFs. When I open one in Preview or Adobe Acrobat — or even press Space on a file in Finder's Quick Look — a small floating summary appears in the corner of the screen:
 
 - the verdict (*Document valid*, *Document not valid*, *No electronic signature*, …),
 - three quick checks: **Integrity**, **Timestamp (TSA)**, and **Long-term validation (LTV)**,
@@ -71,7 +71,7 @@ Yes, I have a signing feature, but I'd rather not talk about it here.
 
 ## Key Features
 
-- **Automatic verification** of PDFs opened in Preview, Acrobat, PDF Expert, Skim, and Quick Look.
+- **Automatic verification** of PDFs opened in Preview, Acrobat, and Quick Look.
 - **Floating summary** with verdict, integrity, timestamp, and LTV checks, plus signers.
 - **Full verification report** with signatures, seals, document timestamps, and certificate chains.
 - **Change detection** after signing, including incremental updates and object streams.
