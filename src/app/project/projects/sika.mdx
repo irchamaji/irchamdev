@@ -1,0 +1,108 @@
+---
+title: "Sika — Synced Lyrics for Whatever Your Computer Plays"
+publishedAt: "2026-12-01"
+summary: "A menu bar app for macOS, with a Windows port, that listens to what the computer plays, recognizes the song, and shows the lyrics line by line in time with the music. It needs no player integration and no account."
+category: "Desktop App"
+status: "Personal project"
+featured: true
+disclaimer: "Sika is a personal project with no public download. It is not affiliated with or endorsed by Shazam, Apple, or LRCLIB. The lyrics in the app screenshots were written for this page; in the desktop screenshot, the real song's lyrics are blurred."
+stack:
+  - "Swift"
+  - "SwiftUI"
+  - "AppKit"
+  - "Core Audio"
+  - "C#"
+  - "WPF"
+images:
+  - "/images/projects/sika/cover.png"
+  - "/images/projects/sika/real-use.png"
+  - "/images/projects/sika/floating-panel.png"
+  - "/images/projects/sika/lyrics-window.png"
+team:
+  - name: "Ircham"
+    role: "Desktop Developer"
+    avatar: "/images/avatar.jpg"
+---
+
+## Overview
+
+I listen to a lot of music while I work, some of it in languages I can't read: Japanese, Korean, Chinese. I wanted the lyrics in front of me, in time with the song, whether the music came from Spotify, a YouTube tab, or the YouTube Music desktop app.
+
+The lyrics apps I tried all worked the same way: they ask a music player what's playing. That only works with players the app supports, and only as long as each player keeps answering. On recent macOS versions, Apple Music only reports songs from your own library to other apps, not the ones it streams. Many apps also only show the lyrics as written, so a Japanese song is a wall of kanji I can't sing along to.
+
+**Sika** takes a different approach. It doesn't ask any player. It listens to the audio the computer plays, recognizes the song from the sound, and shows the lyrics line by line, with the pronunciation in Latin letters for scripts I can't read. I built it in about a week, from the first prototype to build 23.
+
+## How It Knows What's Playing
+
+Sika works like the Shazam app on your phone, but it listens to the computer itself instead of the room, and it keeps listening.
+
+1. **Capture.** On the Mac, a Core Audio process tap (macOS 14.2+) captures everything the Mac plays. Headphones don't matter: the tap hears the audio before it reaches the speakers.
+2. **Fingerprint.** Every few seconds Sika takes the last 4 to 10 seconds of audio, converts it to 16 kHz mono, and computes a Shazam-compatible fingerprint from it: a few kilobytes of spectral peaks, not the audio itself.
+3. **Match.** Shazam answers with the song, the artist, and the position in the song where the clip started.
+4. **Keep time.** A playback clock runs from that position. Later matches correct it, and a silence gate freezes it the moment the music stops, so a pause doesn't need another match to be noticed.
+5. **Fetch lyrics.** Sika searches [LRCLIB](https://lrclib.net), a free and open database of synced lyrics, ranks the results by title, artist, and song length, and caches the one it picks.
+
+Apple's official ShazamKit framework turned out to need a paid developer membership even for a personal app, because Apple authorizes matching by the signed app identifier. So Sika computes the fingerprint itself, the same way open-source projects such as SongRec do.
+
+Recognition stops while the audio is silent, so Sika doesn't send anything when nothing is playing. There's also a manual **Pause Listening** switch in the menu.
+
+## Making the Timing Trustworthy
+
+Getting a match is the easy part. Keeping the lyrics on the right line for a whole album is where most of the work went.
+
+- **Two matches before a big jump.** In real listening, Shazam once matched the wrong copy of a repeating chorus, and the lyrics jumped back 17 seconds. Now small corrections apply at once, but a jump of more than a second waits for a second match that agrees. Switching to a new song follows the same two-match rule.
+- **A match schedule, not a timer.** Sika matches every 4 seconds while searching, every 5 in the first seconds of a new song, then every 10, matches immediately when sound comes back after silence (a new song or a seek), and backs off when the network fails.
+- **Lyrics lengths it can't trust are ignored.** LRCLIB sometimes reports a song length of 3 seconds. Sika used to "end" the song right away and look it up again in a loop. Lengths that make no sense are now ignored.
+- **Exact timing when a player can tell.** For the YouTube Music desktop app (Pear Desktop), Sika reads the song and position from the app's local API instead of matching. The player only reports whole seconds, so Sika estimates the exact position from how late each tick arrives.
+- **Fixes are remembered per song.** If the lyrics run early or late, − and + move them 0.25 s. **Find Another Version…** lists the other LRCLIB versions of the song with their lengths. Both choices are remembered for that song, even when it plays again from another video.
+
+## Lyrics I Can Actually Read
+
+For Japanese, Korean, and Chinese lyrics, Sika shows the original script small and the pronunciation large underneath. It's not a translation; it shows how the line sounds, so I can sing along.
+
+All of it runs on the device:
+
+- **Japanese** uses the system tokenizer to get dictionary readings in context, with the particles fixed the way they're actually pronounced (は → *wa*, を → *o*).
+- **Chinese** becomes pinyin with tone marks.
+- **Korean** uses my own Revised Romanization converter, because the system transform spells 사랑해 as *salanghae* instead of *saranghae*.
+
+## Where the Lyrics Show
+
+- **The menu bar**, one line at a time.
+- **A floating panel** that stays above other windows, with a karaoke-style scroll. Its colors, background, and font are all adjustable in Settings.
+- **The lyrics window**, inspired by Apple Music: every line large, the current one bright and the rest blurred, with full screen on F. The song's title card animates into the first line when a song starts.
+- **A timing editor**, where clicking the line being sung syncs the lyrics.
+
+Local `.lrc` files take priority over LRCLIB, for songs that aren't in it.
+
+## The Windows Port
+
+I also use a Windows PC, so Sika has a Windows 11 port written in C# with WPF. It's a separate code base: WASAPI loopback captures what the PC plays, and the Windows media controls give a hint when the song changes. It installs and updates itself with Velopack.
+
+Keeping two code bases in step needs discipline. The C# engine tests mirror the Swift ones case by case (123 on the Mac, 132 on Windows), and the audio fingerprint must stay byte-identical on both platforms: both test suites check it against the same golden hash.
+
+## Key Features
+
+- **Recognizes any song the computer plays**, with any player, through speakers or headphones.
+- **Microphone mode**, or "the computer, then the microphone", for music from a phone or a TV nearby.
+- **Synced lyrics** from LRCLIB or local `.lrc` files, cached per song.
+- **Pronunciation** for Japanese, Korean, Chinese, and other non-Latin scripts.
+- **Menu bar, floating panel, and full-screen lyrics window.**
+- **Per-song timing and version fixes** that stick.
+- **Exact position from Pear Desktop** when it's playing.
+- **Pause Listening**, plus automatic silence detection.
+
+## Technologies Used
+
+- **Swift, SwiftUI & AppKit**: The Mac menu bar app, floating panel, and windows.
+- **Core Audio process taps & AVAudioEngine**: System audio and microphone capture.
+- **Core Foundation tokenizer & string transforms**: On-device pronunciation.
+- **C#, .NET & WPF**: The Windows 11 port, with WASAPI loopback capture.
+- **LRCLIB**: Open synced-lyrics database.
+- **Velopack**: Windows installer and in-app updates.
+
+## Outcome
+
+Sika runs on my Mac and my PC. For most songs the lyrics are there within a few seconds of the music starting, whatever app plays it. Songs Shazam doesn't know, such as many covers and live versions, are still a gap. And Japanese and Korean songs are finally something I can sing along to instead of just listen to.
+
+It also changed how I think about this kind of app. The hard problem in a lyrics app isn't the lyrics; it's knowing exactly what's playing and where. Listening to the sound instead of asking the player removed a whole class of problems, and left a more interesting one: deciding when a match can be trusted.
