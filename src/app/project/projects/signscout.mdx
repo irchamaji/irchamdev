@@ -12,6 +12,7 @@ stack:
   - "AppKit"
   - "PDFKit"
   - "CryptoKit"
+  - "Foundation Models"
 images:
   - "/images/projects/signscout/cover.jpg"
   - "/images/projects/signscout/floating-summary.jpg"
@@ -60,7 +61,17 @@ To make sure the verdicts are right, I ran the engine against a corpus of more t
 
 ## Signing
 
-Yes, I have a signing feature, but I'd rather not talk about it here.
+Yes, I have a signing feature, but I'd rather not talk about it here, except for the part that runs before it.
+
+## Document Summary with Apple Intelligence
+
+Before I sign a document, SignScout shows a short **Document Summary** of what I'm about to sign: the type of document, who it's from and to, the subject, and a two-sentence summary in the document's own language. Apple's on-device model writes it through the Foundation Models framework, so the document never leaves the Mac, and the text types itself out as the model writes it. Indonesian isn't on the model's list of supported languages, yet with English instructions it writes good summaries of Indonesian letters.
+
+A language model alone isn't enough for this. In my tests on an M2 Mac, it summarised a one-page letter correctly in about five seconds, but on a 12-page agreement it kept missing the clause that mattered most to the signer: a power of attorney. So the summary comes with checks that can't miss:
+
+- **Keyword flags with page numbers** for clauses that bind the signer: power of attorney, statements, penalties, compensation, amounts, stamp duty, and identity numbers. The flags carry the warnings; the model only writes the prose.
+- **Text only, never page images.** Given a rendered page, the model invented a different letter. Scanned pages are read with Vision OCR first, and only the text goes to the model.
+- **An aid, not an authority.** The summary is labelled as automatic, never blocks or fills in anything, and can be turned off in Settings. It needs macOS 26 with Apple Intelligence on; on older Macs the keyword flags still work.
 
 ## Built Like a Mac App
 
@@ -75,6 +86,7 @@ Yes, I have a signing feature, but I'd rather not talk about it here.
 - **Floating summary** with verdict, integrity, timestamp, and LTV checks, plus signers.
 - **Full verification report** with signatures, seals, document timestamps, and certificate chains.
 - **Change detection** after signing, including incremental updates and object streams.
+- **Document Summary** before signing, written on-device by Apple Intelligence, with keyword flags for clauses that bind the signer.
 - **Offline verification** — no document content leaves the Mac.
 - **Menu bar status** with pause/resume and the last document checked.
 
@@ -84,6 +96,7 @@ Yes, I have a signing feature, but I'd rather not talk about it here.
 - **PDFKit**: Page rendering and previews.
 - **Security & CryptoKit**: Certificate trust evaluation and hashing.
 - **OpenSSL (system)**: CMS signature verification.
+- **Foundation Models & Vision**: On-device document summaries (Apple Intelligence) and OCR for scanned pages.
 - **AppleScript & Accessibility APIs**: Detecting the front document in PDF apps and Quick Look.
 
 ## Outcome
