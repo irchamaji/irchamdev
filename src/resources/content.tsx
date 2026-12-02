@@ -169,50 +169,41 @@ const about: About = {
     title: "Technical skills",
     skills: [
       {
-        title: "Product Engineering",
+        title: "Agentic Engineering",
         description: (
-            <>I build full products end to end, on the web and natively on Apple platforms, from the database schema to the last pixel. The stack is a tool, not an identity.</>
+            <>I don't pick projects by the stack I already know. I orchestrate coding agents to build in whatever fits the job, on the web or natively on Apple platforms, and keep the parts that need judgment for myself: architecture, the data model, review and security. I direct the agents, read what they write, and own what ships.</>
         ),
         tags: [
           {
-            name: "Next.js",
-            icon: "nextjs",
+            name: "Web apps",
+            icon: "globe",
           },
           {
-            name: "React",
-            icon: "react",
-          },
-          {
-            name: "Swift",
+            name: "Native Apple apps",
             icon: "swift",
           },
           {
-            name: "Django",
-            icon: "django",
+            name: "APIs & data",
+            icon: "grid",
           },
           {
-            name: "PostgreSQL",
-            icon: "postgresql",
-          },
-          {
-            name: "Tailwind CSS",
-            icon: "tailwindcss",
+            name: "Automation",
+            icon: "rocket",
           },
         ],
-        // optional: leave the array empty if you don't want to display images
-        images: [
-          // {
-          //   src: "/images/projects/project-01/cover-02.jpg",
-          //   alt: "Project image",
-          //   width: 16,
-          //   height: 9,
-          // },
-        ],
+        images: [],
       },
       {
-        title: "AI & Agentic Systems",
+        title: "Security by Design",
         description: (
-            <>I integrate AI into the systems you already have. Instead of digging through dashboards and spreadsheets, you just ask in a chat and get insight from your own data. I also build tool-calling agents and MCP servers, and I ship with coding agents every day: I direct them, review what they write, and own the result.</>
+            <>I work in the cybersecurity world every day, and it shows in what I build. Security isn't a checklist at the end; it's part of the design from day one: least privilege, safe defaults, and every input treated as hostile. When agents write most of the code, that awareness is what keeps it safe.</>
+        ),
+        images: [],
+      },
+      {
+        title: "AI Integration",
+        description: (
+            <>I connect AI to existing systems, so people can ask their own data a question in a chat instead of digging through dashboards and spreadsheets. That means tool-calling agents and MCP servers that work on real data.</>
         ),
         tags: [
           {
@@ -224,10 +215,18 @@ const about: About = {
             icon: "openai",
           },
           {
+            name: "Antigravity",
+          },
+          {
             name: "MCP",
           },
+          {
+            name: "Skills",
+          },
+          {
+            name: "Memory",
+          },
         ],
-        // optional: leave the array empty if you don't want to display images
         images: [],
       },
       {
@@ -241,6 +240,9 @@ const about: About = {
             icon: "docker",
           },
           {
+            name: "Coolify",
+          },
+          {
             name: "Tailscale",
             icon: "tailscale",
           },
@@ -248,30 +250,7 @@ const about: About = {
             name: "Cloudflare",
             icon: "cloudflare",
           },
-          {
-            name: "Supabase",
-            icon: "supabase",
-          },
         ],
-        // optional: leave the array empty if you don't want to display images
-        images: [],
-      },
-      {
-        title: "Security by Design",
-        description: (
-            <>I work in the cybersecurity world every day, and it shows in what I build. Security isn't a checklist at the end; it's part of the design from day one: least privilege, safe defaults, and every input treated as hostile. When agents write half the code, that awareness is what keeps it safe.</>
-        ),
-        tags: [
-          {
-            name: "Secure by design",
-            icon: "shield",
-          },
-          {
-            name: "Least privilege",
-            icon: "lock",
-          },
-        ],
-        // optional: leave the array empty if you don't want to display images
         images: [],
       },
     ],
