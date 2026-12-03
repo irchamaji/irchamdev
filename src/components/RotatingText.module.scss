@@ -1,0 +1,47 @@
+.root {
+  display: inline-grid;
+  overflow: hidden;
+  // Room for descenders, without changing the line height.
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+}
+
+.word {
+  grid-area: 1 / 1;
+  text-align: end;
+  white-space: nowrap;
+  transition:
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 500ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  &[data-state="active"] {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  &[data-state="leaving"] {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  &[data-state="waiting"] {
+    transform: translateY(100%);
+    opacity: 0;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word {
+    transform: none !important;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

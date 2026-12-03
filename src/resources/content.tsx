@@ -1,5 +1,6 @@
 import { About, Blog, Gallery, Home, Newsletter, Person, Project, Social } from "@/types";
 import { Line, Row, Text } from "@once-ui-system/core";
+import { RotatingText } from "@/components/RotatingText";
 
 const person: Person = {
   firstName: "Ircham",
@@ -61,7 +62,12 @@ const home: Home = {
   label: "Home",
   title: `${person.name}`,
   description: `Personal website showcasing my work as a ${person.role}`,
-  headline: <>Software Engineer who turns bugs into features</>,
+  headline: (
+    <>
+      <RotatingText words={["Software", "Agentic", "Product"]} /> Engineer who turns bugs into
+      features
+    </>
+  ),
   featured: {
     display: false,
     title: (
