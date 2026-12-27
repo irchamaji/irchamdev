@@ -33,3 +33,7 @@ const nextConfig = {
 };
 
 export default withMDX(nextConfig);
+
+// Gives `next dev` access to Cloudflare bindings (wrangler.jsonc).
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+initOpenNextCloudflareForDev();
