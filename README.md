@@ -19,7 +19,7 @@ Ircham is a full stack web developer who thrives on solving complex problems wit
 - **Styling:** SCSS Modules + CSS Variables (Design Tokens)
 - **Content:** [MDX](https://mdxjs.com/) (Markdown with JSX) via `next-mdx-remote`
 - **Formatting:** [Biome](https://biomejs.dev/)
-- **Deployment:** [Vercel](https://vercel.com)
+- **Deployment:** [Cloudflare Workers](https://workers.cloudflare.com) via the [OpenNext adapter](https://opennext.js.org/cloudflare)
 
 ## 🏗️ Architecture
 
@@ -92,6 +92,10 @@ Modify this file to:
 - `bun run build`: Build for production.
 - `bun run lint`: Run ESLint.
 - `bun run biome-write`: Auto-format code using Biome.
+- `bun run preview`: Build for Cloudflare and run it locally in the Workers runtime.
+- `bun run deploy`: Build for Cloudflare and deploy the Worker (`wrangler.jsonc`).
+
+Workers Builds (Cloudflare dashboard) uses `npx @opennextjs/cloudflare build` as the build command and `npx @opennextjs/cloudflare deploy` as the deploy command. Set `PAGE_ACCESS_PASSWORD` as a Worker secret only if a protected route is turned on.
 
 ## 🔒 Security & Optimization
 
