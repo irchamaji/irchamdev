@@ -22,6 +22,7 @@ const routes: RoutesConfig = {
   "/project": true,
   "/blog": true,
   "/gallery": false,
+  "/privacy": true,
 };
 
 const display: DisplayConfig = {
