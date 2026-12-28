@@ -3,10 +3,29 @@ import { baseURL, person } from "@/resources";
 
 const privacy = {
   path: "/privacy",
-  title: "Privacy policy: Baboon Backup",
-  description: "Privacy policy for Baboon Backup, a private app",
+  title: "Privacy policy",
+  description: "Privacy policy for ircham.dev and the personal apps of Ircham Aji",
   updated: "28 December 2026",
-  body: "Baboon Backup is a private app. Only its owner uses it. It stores encrypted backup files in the owner's Google Drive, and it can access only the files that it creates. It does not collect or share data from other people.",
+  intro:
+    "This policy covers ircham.dev and the personal apps and tools that Ircham Aji operates. If an app has its own privacy policy, that policy applies.",
+  sections: [
+    {
+      title: "Website",
+      text: "ircham.dev has no user accounts and no ads. Your theme choice stays in your browser. The hosting provider, Cloudflare, can process technical data, such as your IP address, to deliver and protect the site.",
+    },
+    {
+      title: "Personal apps",
+      text: "some apps are private, and only the owner uses them. If an app connects to another service, such as Google Drive, it uses that access only for the function that the user approved.",
+    },
+    {
+      title: "Data sharing",
+      text: "personal data is not sold, and it is not used for ads.",
+    },
+    {
+      title: "Contact",
+      text: person.email,
+    },
+  ],
 };
 
 const image = `/api/og/generate?title=${encodeURIComponent(privacy.title)}`;
@@ -44,8 +63,13 @@ export default function Privacy() {
         Last updated: {privacy.updated}
       </Text>
       <Text as="p" variant="body-default-l">
-        {privacy.body}
+        {privacy.intro}
       </Text>
+      {privacy.sections.map((section) => (
+        <Text as="p" variant="body-default-l" key={section.title}>
+          <strong>{section.title}:</strong> {section.text}
+        </Text>
+      ))}
     </Column>
   );
 }
