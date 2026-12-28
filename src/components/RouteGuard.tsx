@@ -6,6 +6,10 @@ import { routes, protectedRoutes } from "@/resources";
 import { Flex, Spinner, Button, Heading, Column, PasswordInput } from "@once-ui-system/core";
 import NotFound from "@/app/not-found";
 
+// Legal pages skip the client-side check, so their text is in the server's HTML
+// and readers without JavaScript (such as Google's reviewers) can see it.
+const staticRoutes = ["/privacy"];
+
 interface RouteGuardProps {
   children: React.ReactNode;
 }
@@ -75,6 +79,10 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
       setError("Incorrect password");
     }
   };
+
+  if (pathname && staticRoutes.includes(pathname)) {
+    return <>{children}</>;
+  }
 
   if (loading) {
     return (
